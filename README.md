@@ -41,30 +41,30 @@ The wire protocol is deliberately tiny and readable — see
 ## Run it (development)
 
 ```bash
-pnpm install
-pnpm tauri dev
+cargo run
 ```
 
-## Build an installable app
+## Build a release binary
 
 ```bash
-pnpm tauri build
+cargo build --release      # → target/release/beam  (a single self-contained binary)
 ```
 
-This produces a native installer for your platform (`.dmg` on macOS, `.msi`/`.exe`
-on Windows, `.AppImage`/`.deb` on Linux) under `src-tauri/target/release/bundle/`.
-Releases are published on GitHub for download.
+No Node, no bundler, no webview — Beam is **100% Rust**. The release profile
+optimizes for size (`opt-level = "z"`, LTO, stripped). GitHub Releases carry a
+built binary per platform.
 
 ## Stack
 
-- **Tauri 2** — a tiny, secure native shell (Rust core + web UI).
-- **Rust** for the transfer core (std networking + `sha2` + `rand`; no cloud SDKs).
-- **TypeScript + Vite** for the UI (no framework — one small screen).
+- **Pure Rust.** One binary, no runtime, nothing to install alongside it.
+- **egui / eframe** — an immediate-mode GUI (no HTML/JS/webview).
+- Transfer core: std networking + `sha2` (integrity) + `rand` (the transfer code);
+  `rfd` for the native file picker. No cloud SDKs, no telemetry.
 
 ## Tests
 
 ```bash
-cd src-tauri && cargo test
+cargo test
 ```
 
 `round_trip_transfers_bytes_exactly` spins up a real sender and receiver on
